@@ -6,27 +6,28 @@ The project deliberately develops one dependable layer at a time. Low-level moti
 
 ## Current repository status
 
-The current firmware is an ESP-IDF C++ project for ESP32. A fresh ESP-IDF v5.5.6 build of the inspected working tree passed on November 10, 2026.
+**The ESP32 firmware commands one fixed joint pose at 50 Hz.** Position-only forward kinematics (FK) is implemented separately. The motion task does not call it or read servo positions.
 
-Implemented in the current source:
+### What runs on the ESP32
 
-- Four logical joints: base, shoulder, elbow, and gripper.
-- Five ST3215 servo targets: base, two coupled shoulder servos, elbow, and gripper.
-- UART1 configuration at 1 Mbps on GPIO18 (RX) and GPIO19 (TX).
-- ST3215 ping, individual position write, present-position read, and five-servo synchronized-write packet paths.
-- Joint clamping, rate-limited joint updates, joint-to-servo conversion, and per-servo calibration data.
-- A 50 Hz FreeRTOS motion task that repeatedly commands one fixed default pose.
-- Early robot-geometry and Cartesian-position data structures.
+1. [`app_main.cpp`](main/app_main.cpp) initializes UART1 at 1 Mbps on GPIO18 (RX) and GPIO19 (TX), then starts the FreeRTOS motion task.
+2. [`motion_task.cpp`](main/motion_task.cpp) initializes both the current and target angles to the [configured defaults](main/arm_config.h) of **0° base, 0° shoulder, 90° elbow, and 90° gripper**. No command source changes the target.
+3. Every 20 ms, [`arm_control.cpp`](main/arm_control.cpp) clamps targets and limits the change per joint. [`joint_driver.cpp`](main/joint_driver.cpp) maps the four angles to five ST3215 positions using [per-servo calibration](main/servo_config.h) and sends one synchronized write.
 
-Not yet established by the repository:
+The task tracks the last successfully transmitted command. The driver also supports ping, individual writes, and position reads, but the task never checks whether the servos reached the target. A failed write leaves the stored angles unchanged, and the task tries again on the next cycle without entering a fault state.
 
-- A live command source or changing target pose.
-- Final physical calibration, safety interlocks, stale-command handling, or a fault-state strategy.
-- Current flash, boot, UART-response, or physical-motion evidence for the inspected firmware.
-- Forward or inverse kinematics. The current `kinematics.h` file is empty and is not part of the build.
-- MuJoCo, trajectory planning, Jetson, ROS 2, vision, neural-network, or reinforcement-learning code.
+### Forward kinematics
 
-A passing build proves only that the selected source compiled and linked. It does not prove that the firmware was flashed or that the arm moved correctly.
+[`arm::forwardKinematics()`](main/kinematics.cpp) converts base, shoulder, and elbow angles in degrees to tool position `(x, y, z)` in metres. The model ignores gripper opening and does not compute orientation. [CMake](main/CMakeLists.txt) compiles the function into the ESP-IDF component library. The linker omits it from the firmware image because nothing calls it.
+
+For the default angles and [`kArmGeometry`](main/arm_config.h), the model predicts **`(0.31015, 0, 0.35988) m`**. Physical calibration and agreement with the arm remain unverified.
+
+### Verification and gaps
+
+- A clean ESP-IDF v5.5.6 build passed on December 24, 2026. Temporary host tests checked five FK inputs, joint limits, rate limiting, and repeated synchronized writes with simulated UART and FreeRTOS calls. The repository has no automated test suite yet.
+- Flashing, boot, servo responses, and physical motion remain unverified for this firmware.
+- The command task is empty. Live input, stale-command handling, safety interlocks, inverse kinematics (IK), and trajectory planning remain open.
+- MuJoCo, Jetson, ROS 2, vision, neural networks, and reinforcement learning are planned.
 
 ## Target architecture
 
@@ -50,8 +51,8 @@ Simulation and physical hardware should expose consistent robot command and stat
 
 ## Development sequence
 
-1. Refactor and harden the current C++ firmware.
-2. Implement forward kinematics (FK).
+1. Add repeatable firmware tests, live joint commands, and fault handling.
+2. Document the FK coordinate frames and validate the model against reference poses and physical measurements.
 3. Implement inverse kinematics (IK).
 4. Build and validate a MuJoCo physics model.
 5. Add smooth joint-space and Cartesian trajectory planning.
@@ -59,7 +60,7 @@ Simulation and physical hardware should expose consistent robot command and stat
 7. Add computer vision and neural-network perception.
 8. Train manipulation policies with reinforcement learning in simulation, then consider guarded physical deployment.
 
-See [LEARNING_ROADMAP.md](LEARNING_ROADMAP.md) for the progressive goals, prerequisites, safety gates, and completion criteria for every phase.
+See [LEARNING_ROADMAP.md](LEARNING_ROADMAP.md) for phase goals, prerequisites, safety gates, and completion criteria. Its FK status predates the position implementation.
 
 ## Design principles
 
@@ -88,11 +89,13 @@ The documented power source is 12 V, 5 A (60 W). Treat physical power-up and mot
 
 ## Build
 
-Use an ESP-IDF v5.5.6 environment, then run:
+From the repository root with ESP-IDF v5.5.6 activated, run
 
 ```sh
 idf.py build
 ```
+
+If the checkout has moved, choose a fresh build directory with `idf.py -B build/esp32 build` to avoid reusing a CMake cache that points to the old path.
 
 Flashing, monitoring, bus communication, and physical motion must each be verified separately. Do not deploy autonomous commands to the arm until the safety criteria in the roadmap are met.
 

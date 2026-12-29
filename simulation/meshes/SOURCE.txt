@@ -1,0 +1,44 @@
+Waveshare RoArm-M2 visual mesh set
+Source package  roarm_description
+Repository      waveshareteam/roarm_ws
+Branch          ros2-humble
+Commit          40dbd84b553695212fab713e8465f817ba95454d
+Mesh folder     https://github.com/waveshareteam/roarm_ws/tree/40dbd84b553695212fab713e8465f817ba95454d/src/roarm_main/roarm_description/meshes/roarm_m2
+Package license https://github.com/waveshareteam/roarm_ws/blob/40dbd84b553695212fab713e8465f817ba95454d/src/roarm_main/roarm_description/package.xml
+
+Five original binary STL files. Each file matches the Git blob ID from the
+pinned commit. All 9,216 triangles loaded at unit scale in MuJoCo 3.17.0.
+
+The vertices and normals are finite. No zero-area triangles were found.
+After combining identical vertex coordinates, link1, link3 and gripper_link
+have some edges shared by four triangles. The latter two also have a few
+duplicate faces. The files are preserved byte for byte. Use these as visual
+meshes and keep separate collision shapes and inertia estimates.
+
+SHA-256
+76cefc1f081f99657ecded3df3df213a822702ec83ce947473e590b10b62dce3  base_link.stl
+09ed814c2b79b43f73a7a886474c0b0c520aabf6b6e474f979663a5fd6d9947a  gripper_link.stl
+1068685550867a7d7b896b520397cbce9dfd387bcdabe40d83d4173870be5118  link1.stl
+c03138ec0baf08bd8cfb758acaba224c36f7b6ca6198c6bff0149eb94dd376be  link2.stl
+2d43a8d82b1403e5c015886f131ac4b71966a9d2fe627977a4c7cf290b5a4dc4  link3.stl
+
+The Waveshare package declares the MIT License.
+Original mesh authors and contributors to waveshareteam/roarm_ws.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

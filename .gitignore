@@ -66,3 +66,5 @@ eim_config.toml
 /.vscode/
 
 .Ds_Store
+
+/simulation/.venv/

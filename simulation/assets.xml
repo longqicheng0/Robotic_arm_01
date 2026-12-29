@@ -1,0 +1,10 @@
+<mujocoinclude>
+    <asset>
+        <!-- Waveshare's STL coordinates are already in metres. -->
+        <mesh name="base_link" file="meshes/base_link.stl"/>
+        <mesh name="link1" file="meshes/link1.stl"/>
+        <mesh name="link2" file="meshes/link2.stl"/>
+        <mesh name="link3" file="meshes/link3.stl"/>
+        <mesh name="gripper_link" file="meshes/gripper_link.stl"/>
+    </asset>
+</mujocoinclude>

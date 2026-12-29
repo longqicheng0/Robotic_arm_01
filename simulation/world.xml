@@ -1,4 +1,6 @@
 <mujoco model="RoArm-M2-S">
+    <include file="assets.xml"/>
+
     <worldbody>
 
     <geom name = "floor" type = "plane" size = "1 1 0.1" rgba = "0.35 0.45 0.55 1"/>
@@ -7,7 +9,16 @@
             type = "cylinder"
             size = "0.06 0.04"
             pos = "0 0 0.04"
-            rgba = "0.8 0.6 0.4 1"/>
+            rgba = "0.8 0.6 0.4 1"
+            group = "3"/>
+    
+    <geom name = "base_visual"
+            type = "mesh"
+            mesh = "base_link"
+            pos = "-0.01 0 0"
+            contype = "0"
+            conaffinity = "0"
+            group = "2"/>
     
     <body name = "base" pos = "0 0 0.08">
         <joint name = "base_joint" type = "hinge" pos = "0 0 0" axis = "0 0 1" range = "-180 180" />

@@ -1,21 +1,34 @@
 <mujoco model="RoArm-M2-S">
     <include file="assets.xml"/>
+    <compiler angle="degree" eulerseq="XYZ"/>
+
+    <visual>
+        <headlight ambient="0.51 0.51 0.51" diffuse="0.07 0.07 0.07" specular="0.12 0.12 0.12"/>
+    </visual>
+
+    <asset>
+        <texture type="skybox" builtin="flat" rgb1="0.68 0.76 0.85" width="64" height="64"/>
+    </asset>
 
     <worldbody>
 
-    <geom name = "floor" type = "plane" size = "1 1 0.1" rgba = "0.35 0.45 0.55 1"/>
+    <light type="directional" pos="0 0 1" dir="-0.19 0.14 -1"
+           diffuse="0.47 0.47 0.47" specular="0.10 0.10 0.10"/>
+
+    <geom name = "floor" type = "plane" size = "1 1 0.1" rgba = "0.68 0.76 0.85 1"/>
 
     <geom name = "static_cylinder"
             type = "cylinder"
             size = "0.06 0.04"
             pos = "0 0 0.04"
-            rgba = "0.8 0.6 0.4 1"
+            rgba = "0.19 0.27 0.37 0.45"
             group = "3"/>
     
     <geom name = "base_visual"
             type = "mesh"
             mesh = "base_link"
             pos = "-0.01 0 0"
+            rgba = "0.19 0.27 0.37 1"
             contype = "0"
             conaffinity = "0"
             group = "2"/>
@@ -27,13 +40,25 @@
                 type="box"
                 size="0.03 0.02 0.01"
                 pos="0 0 0.01"
-                rgba="0.5 0.5 0.5 1"/>
+                rgba="0.17 0.44 0.68 0.45"
+                group = "3"/>
         
         <geom name="base_housing_geom"
                 type="box"
                 size="0.01 0.02 0.00653"
                 pos="0 0 0.02653"
-                rgba="1 1 1 1"/>
+                rgba="0.35 0.65 0.88 0.45"
+                group = "3"/>
+
+        <geom name = "rotating_base_visual"
+                type = "mesh"
+                mesh = "link1"
+                pos = "0 0 0.04306"
+                rgba = "0.17 0.44 0.68 1"
+                contype = "0"
+                conaffinity = "0"
+                mass = "0"
+                group = "2"/>
 
         <body name = "shoulder" pos = "0 0 0.04306">
             <joint name = "shoulder_joint" type = "hinge" pos = "0 0 0" axis = "0 1 0" range = "-90 90" />
@@ -42,7 +67,19 @@
                     type = "capsule"
                     size = "0.01"
                     fromto="0 0 0 0.03 0 0.23682"
-                    rgba = "0.5 0.5 0.5 1"/>
+                    rgba = "0.49 0.80 1 0.45"
+                    group = "3"/>
+
+            <geom name = "shoulder_visual"
+                    type = "mesh"
+                    mesh = "link2"
+                    pos = "0 0 0"
+                    euler = "0 -90 -90"
+                    rgba = "0.49 0.80 1 1"
+                    contype = "0"
+                    conaffinity = "0"
+                    mass = "0"
+                    group = "2"/>
 
             <body name = "elbow" pos = "0.03 0 0.23682">
                 <joint name = "elbow_joint" type = "hinge" pos = "0 0 0" axis = "0 1 0" range = "0 180" />
@@ -51,13 +88,25 @@
                         type = "capsule"
                         size = "0.01"
                         fromto="0 0 0 0 0 0.28015"
-                        rgba = "0.5 0.5 0.5 1"/>
+                        rgba = "0.28 0.44 0.64 1"
+                        group = "3"/>
+                
+                <geom name = "elbow_visual"
+                        type = "mesh"
+                        mesh = "link3"
+                        pos = "0 0 0"
+                        euler = "-90 0 0"
+                        rgba = "0.28 0.44 0.64 1"
+                        contype = "0"
+                        conaffinity = "0"
+                        mass = "0"
+                        group = "2"/>
 
                 <site name = "TCP"
                         type = "sphere"
                         size = "0.012"
                         pos = "0 0 0.28615"
-                        rgba = "1 0 0 1"/>
+                        rgba = "1 0.47 0.06 1"/>
             
             </body>
 

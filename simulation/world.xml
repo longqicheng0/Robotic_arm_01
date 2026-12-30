@@ -105,9 +105,34 @@
                 <site name = "TCP"
                         type = "sphere"
                         size = "0.012"
-                        pos = "0 0 0.28615"
+                        pos = "0 0 0.28015"
                         rgba = "1 0.47 0.06 1"/>
-            
+
+                <body name = "gripper" pos = "0.002906 -0.00066683 0.21599" euler = "180 -90 0">
+
+                    <joint name = "gripper_joint"
+                            type = "hinge" 
+                            pos = "0 0 0"
+                            axis = "0 0 1"
+                            range = "0 85.94"/>
+
+                    <inertial mass = "0.0028708"
+                                pos = "0.029 0.0027 -0.00078"
+                                diaginertia = "5.23216e-7 1.82071e-6 1.60231e-6"/>
+                    
+                    <geom name = "gripper_visual"
+                            type = "mesh"
+                            mesh = "gripper_link"
+                            pos = "0 0 0"
+                            euler = "0 0 0"
+                            rgba = "1 0.47 0.06 1"
+                            contype = "0"
+                            conaffinity = "0"
+                            mass = "0"
+                            group = "2"/>
+
+                </body>
+                
             </body>
 
         </body>

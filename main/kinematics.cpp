@@ -54,4 +54,25 @@ namespace arm{
         };
     }
 
+    bool inverseKinematics(
+        const CartesianPosition& target,
+        const ArmGeometry& geometry,
+        const JointLimitsArray& limits,
+        JointPositions& solution
+    ){
+        //this is the analytical IK meaning its based on geometry, not solved numerically.
+
+        float thetaBaseRad = std::atan2(target.yMeters, target.xMeters);
+        float radiusMeters = std::hypot(target.xMeters, target.yMeters);
+        float heightMeters = target.zMeters - geometry.baseHeightMeters;
+
+        float upperArmLength = std::hypot(Xse, Zse);
+        float foreArmLength = geometry.elbowToToolMeters;
+        float distanceMeters = std::hypot(radiusMeters, heightMeters);
+
+        if std::abs(distanceMeters) > (upperArmLength + foreArmLength) or std::abs(distanceMeters) < std::abs(upperArmLength - foreArmLength) {
+            return false; // Target is unreachable
+        }
+    }
+
 }

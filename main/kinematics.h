@@ -7,4 +7,11 @@ namespace arm{
         const JointPositions& jointPositions,
         const ArmGeometry& geometry
     );
+
+    bool inverseKinematics(
+        const CartesianPosition& target,
+        const ArmGeometry& geometry,
+        const JointLimitsArray& limits,
+        JointPositions& solution
+    );
 }

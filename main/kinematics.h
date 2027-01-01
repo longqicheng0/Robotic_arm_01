@@ -11,7 +11,7 @@ namespace arm{
     bool inverseKinematics(
         const CartesianPosition& target,
         const ArmGeometry& geometry,
-        const JointLimitsArray& limits,
+        const JointLimitsArray,
         JointPositions& solution
     );
 }
